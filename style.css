@@ -1,0 +1,292 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.questrial-regular {
+  font-family: "Questrial", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* VARIABLER */
+:root {
+  --primary-color: #2e1e15;
+  --secondary-color: #f6f1e8;
+  --accent-color: #574a43;
+  --font-family: "Questrial", sans-serif;
+}
+
+body {
+  background-color: rgb(46, 30, 21, 0.7);
+  padding: 40px 20px;
+  font-family: "Questrial", sans-serif;
+}
+
+.container {
+  margin: 0 auto;
+  background-color: #2e1e15;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 10px rgb(0, 0, 0, 0.4);
+}
+
+.container_h1 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+#todayDate {
+  font-size: 20px;
+  font-weight: 300;
+  margin-left: 10px;
+  color: var(--secondary-color);
+  opacity: 0.8;
+}
+
+.todoTitel h1 {
+  color: #f6f1e8;
+  text-align: center;
+}
+
+.input_section {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--secondary-color);
+  border-radius: 10px;
+  background-color: var(--secondary-color);
+}
+
+#todoInput {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background-color: transparent;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary-color);
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.addBtn {
+  background-color: var(--accent-color);
+  margin-right: 2px;
+  padding: 8px 20px;
+  border-radius: 8px;
+}
+
+.addBtn:hover {
+  background-color: var(--primary-color);
+}
+
+.sort_section {
+  display: flex;
+  justify-content: right;
+}
+
+.sortBtn {
+  background-color: var(--accent-color);
+  color: var(--secondary-color);
+  border: 1px solid var(--accent-color);
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.sortBtn:hover {
+  background-color: var(--primary-color);
+}
+
+.todo_section {
+  border: 1px solid var(--secondary-color);
+  background: var(--secondary-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.section_header {
+  background-color: var(--secondary-color);
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--secondary-color);
+  cursor: pointer;
+}
+
+.section_header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section_header-row h2 {
+  font-size: 18px;
+  color: var(--primary-color);
+}
+
+.section_header-row .count {
+  background-color: var(--secondary-color);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--accent-color);
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+.section_header.active .arrow {
+  transform: rotate(90deg);
+}
+
+.section_indhold {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+.section_indhold.expanded {
+  overflow: auto;
+  max-height: 1000px;
+}
+
+.todo_item {
+  display: flex;
+  align-items: center;
+
+  background-color: var(--secondary-color);
+  margin: 8px;
+  border-radius: 8px;
+  animation: slideIn 0.3 ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+
+.todo_text {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.todo_item.completed .todo_text {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.sletBtn {
+  background-color: transparent;
+  color: maroon;
+  padding: 12px;
+}
+
+.checkbox {
+  appearance: none;
+  background-color: transparent;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border-radius: 100%;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.checkbox::before {
+  content: "Z";
+  transform: scale(0);
+}
+
+.checkbox:checked {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.checkbox:checked::before {
+  transform: scale(1);
+}
+
+/* Liste styling  */
+.listTabs {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.listTab {
+  display: flex;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+#listTabContainer {
+  display: flex;
+  padding-right: 10px;
+}
+
+.listTab.active {
+  background: var(--accent-color);
+  border: solid 1px var(--secondary-color);
+  background-color: transparent;
+}
+
+.addListBtn {
+  background: var(--accent-color);
+  color: var(--secondary-color);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+/* Slet knap til liste  */
+
+.listTabWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.deleteListBtn {
+  position: absolute;
+  top: -0px;
+  right: -0px;
+  background-color: transparent;
+  color: var(--secondary-color);
+  opacity: 0.4;
+  border: none;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

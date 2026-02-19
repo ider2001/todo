@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alkalami&family=Maitree:wght@200;300;400;500;600;700&family=Questrial&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <title>Todo Liste</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="container_h1">
+            <div class="todoTitel">
+                <h1>Todo Liste <span id="todayDate"></span></h1>
+            </div>
+        </div>
+        <div class="listTabs">
+
+            <div id="listTabContainer"></div>
+            <button class="addListBtn" onclick="createNewList()">+ Ny liste</button>
+        </div>
+
+
+        <div class="input_section">
+            <input type="text" id="todoInput" placeholder="tilføj ny opgave">
+            <button class="addBtn" onclick="addTodo()">Tilføj</button>
+        </div>
+        <div class="sort_section">
+            <button class="sortBtn" onclick="toggleSort()">Sorter efter ældst</button>
+        </div>
+        <div class="todo_section">
+            <div class="section_header active">
+                <div class="section_header-row" onclick="toggleSection('uncompleted')">
+                    <h2>Uafsluttede opgaver</h2>
+                    <span class="count" id="uncompletedCount">0</span>
+                </div>
+                <span class="arrow"><i class="fa-solid fa-angle-down" style="color: #574a43;"></i></span>
+            </div>
+            <div class="section_indhold expanded" id="uncompleted-section">
+                <ul id="uncompleteList">
+                    <li class="todo_item">
+                        <input type="checkbox" class="checkbox">
+                        <span class="todo_text">lav todo</span>
+                        <button class="sletBtn">X</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Færige opgaver -->
+        <div class="todo_section">
+            <div class="section_header active">
+                <div class="section_header-row" onclick="toggleSection('completed')">
+                    <h2>Afsluttede opgaver</h2>
+                    <span class="count" id="completedCount">0</span>
+                </div>
+                <span class="arrow"><i class="fa-solid fa-angle-down" style="color: #574a43;"></i></span>
+            </div>
+            <div class="section_indhold expanded" id="completed-section">
+                <ul id="completeList">
+                    <li class="todo_item completed">
+
+                        <input type="checkbox" class="checkbox">
+                        <span class="todo_text">lav todo</span>
+                        <button class="sletBtn">X</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
